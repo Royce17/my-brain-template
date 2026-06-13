@@ -1,0 +1,8 @@
+{
+  "name": "my-brain-scripts",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "gray-matter": "^4.0.3"
+  }
+}
