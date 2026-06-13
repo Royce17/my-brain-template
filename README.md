@@ -2,76 +2,65 @@
 
 Personal knowledge base + website template. Built with Next.js 15, React 19, Tailwind CSS v4, and Motion.
 
+## Features
+
+- **Knowledge Management**: Organize notes, wiki articles, and tasks
+- **Personal Website**: Beautiful portfolio/blog site
+- **Task Management**: Track tasks with structured markdown
+- **AI Integration**: Built-in support for AI agents
+- **Content Sync**: Automatically sync wiki articles to your blog
+
 ## Quick Start
 
-1. **Clone the repository**
+```bash
+# Clone the repo
+git clone https://github.com/your-username/my-brain.git
+cd my-brain
 
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/my-brain.git
-   cd my-brain
-   ```
+# Initialize brain/ structure
+node scripts/setup.mjs
 
-2. **Initialize your brain**
+# Install dependencies
+npm install
+cd sites/personal && npm install
 
-   ```bash
-   node scripts/setup.mjs
-   ```
+# Start development
+npm run dev
+```
 
-   This creates the `brain/` directory structure for your personal notes, tasks, and wiki.
+Open [http://localhost:3000](http://localhost:3000) to see your website.
 
-3. **Install dependencies**
+## Documentation
 
-   ```bash
-   # Root dependencies (for scripts)
-   npm install
-
-   # Website dependencies
-   cd sites/personal
-   npm install
-   ```
-
-4. **Start development**
-
-   ```bash
-   cd sites/personal
-   npm run dev
-   ```
-
-   Open [http://localhost:3000](http://localhost:3000) to see your website.
+- **[Template Usage](./docs/template.md)** - How to use this as a template
+- **[Project Structure](./docs/structure.md)** - Detailed directory layout
+- **[Task Management](./docs/tasks.md)** - How to manage tasks
+- **[Blog Publishing](./docs/blog.md)** - How to publish articles
+- **[Installation Guide](./INSTALLATION.md)** - Setup instructions
 
 ## Project Structure
 
 ```
 my-brain/
-├── brain/                    # Your personal knowledge base (private)
-│   ├── daily/                # Daily journal notes
-│   ├── wiki/                 # Knowledge base articles
+├── brain/                    # Knowledge layer (private)
+│   ├── daily/                # Daily journal
+│   ├── wiki/                 # Knowledge base
 │   ├── tasks/                # Task management
 │   ├── raw/                  # Raw materials
 │   └── social/               # Content creation
 │
 ├── sites/                    # Websites
 │   └── personal/             # Personal website (deployed)
-│       ├── app/              # Next.js app
-│       ├── components/       # React components
-│       └── ...
 │
 ├── scripts/                  # Utility scripts
 │   ├── setup.mjs             # Initialize brain/
+│   ├── export-template.mjs   # Export for sharing
 │   ├── publish-sync.mjs      # Sync wiki → website
 │   ├── query-tasks.mjs       # Query tasks
 │   └── check-seo.mjs         # SEO checks
 │
-└── AGENTS.md                 # AI agent instructions
+└── docs/                     # Documentation
 ```
-
-## Features
-
-- **Knowledge Management**: Organize notes, wiki articles, and tasks in `brain/`
-- **Personal Website**: Beautiful portfolio/blog site powered by Next.js
-- **AI Integration**: Built-in support for AI agents (Claude, etc.)
-- **Task Management**: Track tasks with structured markdown files
-- **Content Sync**: Automatically sync wiki articles to your blog
 
 ## Task Management
 
@@ -83,58 +72,42 @@ Add tasks to `brain/tasks/inbox.md`:
   - priority: high
   - project: my-project
   - due: 2026-06-20
-  - tags: [feature, important]
 ```
 
 Query tasks:
 
 ```bash
-node scripts/query-tasks.mjs                    # All pending tasks
-node scripts/query-tasks.mjs --priority high    # High priority only
+node scripts/query-tasks.mjs                    # All pending
+node scripts/query-tasks.mjs --priority high    # High priority
 node scripts/query-tasks.mjs --project my-brain # By project
 ```
 
-## Publishing Blog Posts
+## Blog Publishing
 
-1. Create a wiki article in `brain/wiki/`:
+1. Create wiki article in `brain/wiki/`
+2. Set `publish: true` in frontmatter
+3. Run `node scripts/publish-sync.mjs`
+4. Article appears on your website
 
-   ```markdown
-   ---
-   title: "My Article"
-   date: 2026-06-13
-   tags: [tech, writing]
-   publish: true
-   ---
-
-   # My Article
-
-   Content here...
-   ```
-
-2. Sync to website:
-
-   ```bash
-   node scripts/publish-sync.mjs
-   ```
-
-3. The article appears on your website at `/blog/concepts/my-article`
-
-## Deployment
-
-Build for production:
+## Sharing as Template
 
 ```bash
-cd sites/personal
-npm run build
+# Export clean template (without private content)
+node scripts/export-template.mjs --out ~/my-template
+
+# Push to GitHub
+cd ~/my-template
+gh repo create my-brain-template --public --source=. --push
 ```
 
-Deploy to Cloudflare Pages, Vercel, or any Next.js-compatible platform.
+See [Template Usage Guide](./docs/template.md) for details.
 
-## Learn More
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Tailwind CSS v4](https://tailwindcss.com)
-- [Motion (Framer Motion)](https://motion.dev)
+- [Next.js 15](https://nextjs.org/) - React framework
+- [Tailwind CSS v4](https://tailwindcss.com) - Styling
+- [Motion](https://motion.dev) - Animations
+- [MDX](https://mdxjs.com) - Blog content
 
 ## License
 
