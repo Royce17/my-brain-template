@@ -155,3 +155,17 @@ cd sites/{site-name}
 # 搭建 Next.js 项目
 # 通过 ../../brain/ 引用知识库数据
 ```
+
+## 文档维护
+
+**每次对仓库做结构性或功能性变动时，必须同步更新 `docs/` 下的相关文档。**
+
+具体规则：
+- 目录结构变动 → 更新 `docs/structure.md`
+- 任务管理相关变动 → 更新 `docs/tasks.md`
+- 博客发布相关变动 → 更新 `docs/blog.md`
+- 模板/分享相关变动 → 更新 `docs/template.md`
+- 安装流程变动 → 更新 `INSTALLATION.md`
+- 新增脚本或命令 → 更新对应文档的命令示例
+
+判断标准：如果一个改动会让 AGENTS.md 或 README.md 中的描述过时，那么 `docs/` 中对应的文档也需要更新。
